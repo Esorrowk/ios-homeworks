@@ -73,41 +73,12 @@ final class ProfileHeaderView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
+        setupConstraints()
     }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-
-        let sideInset: CGFloat = 16
-        let avatarSize: CGFloat = 100
-        let topInset = safeAreaInsets.top + 16
-
-        avatarImageView.frame = CGRect(x: sideInset, y: topInset, width: avatarSize, height: avatarSize)
-
-        let textX = avatarImageView.frame.maxX + 16
-        let textWidth = bounds.width - textX - sideInset
-
-        fullNameLabel.frame = CGRect(x: textX, y: topInset + 11, width: textWidth, height: 24)
-        statusLabel.frame = CGRect(x: textX, y: fullNameLabel.frame.maxY + 14, width: textWidth, height: 18)
-
-        statusTextField.frame = CGRect(
-            x: sideInset,
-            y: avatarImageView.frame.maxY + 16,
-            width: bounds.width - sideInset * 2,
-            height: 40
-        )
-
-        setStatusButton.frame = CGRect(
-            x: sideInset,
-            y: statusTextField.frame.maxY + 16,
-            width: bounds.width - sideInset * 2,
-            height: 50
-        )
     }
 
     private func setupView() {
@@ -117,8 +88,41 @@ final class ProfileHeaderView: UIView {
         addSubview(statusTextField)
         addSubview(setStatusButton)
 
+        avatarImageView.translatesAutoresizingMaskIntoConstraints = false
+        fullNameLabel.translatesAutoresizingMaskIntoConstraints = false
+        statusLabel.translatesAutoresizingMaskIntoConstraints = false
+        statusTextField.translatesAutoresizingMaskIntoConstraints = false
+        setStatusButton.translatesAutoresizingMaskIntoConstraints = false
+
         statusTextField.addTarget(self, action: #selector(statusTextChanged(_:)), for: .editingChanged)
         setStatusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
+    }
+
+    private func setupConstraints() {
+        NSLayoutConstraint.activate([
+            avatarImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            avatarImageView.topAnchor.constraint(equalTo: topAnchor, constant: 16),
+            avatarImageView.widthAnchor.constraint(equalToConstant: 100),
+            avatarImageView.heightAnchor.constraint(equalToConstant: 100),
+
+            fullNameLabel.leadingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 16),
+            fullNameLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            fullNameLabel.topAnchor.constraint(equalTo: avatarImageView.topAnchor, constant: 11),
+
+            statusLabel.leadingAnchor.constraint(equalTo: fullNameLabel.leadingAnchor),
+            statusLabel.trailingAnchor.constraint(equalTo: fullNameLabel.trailingAnchor),
+            statusLabel.topAnchor.constraint(equalTo: fullNameLabel.bottomAnchor, constant: 14),
+
+            statusTextField.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            statusTextField.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            statusTextField.topAnchor.constraint(equalTo: avatarImageView.bottomAnchor, constant: 16),
+            statusTextField.heightAnchor.constraint(equalToConstant: 40),
+
+            setStatusButton.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            setStatusButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+            setStatusButton.topAnchor.constraint(equalTo: statusTextField.bottomAnchor, constant: 16),
+            setStatusButton.heightAnchor.constraint(equalToConstant: 50)
+        ])
     }
 
     @objc
