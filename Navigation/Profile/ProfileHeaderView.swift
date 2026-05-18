@@ -22,7 +22,7 @@ final class ProfileHeaderView: UIView {
     private let fullNameLabel: UILabel = {
         let label = UILabel()
         
-        label.text = "Chip leader"
+        label.text = "Hipster Cat"
         label.font = .systemFont(ofSize: 18, weight: .bold)
         label.textColor = .black
         
@@ -32,7 +32,7 @@ final class ProfileHeaderView: UIView {
     private let statusLabel: UILabel = {
         
         let label = UILabel()
-        label.text = "Waiting for something..."
+        label.text = "Listening to music"
         label.font = .systemFont(ofSize: 14, weight: .regular)
         label.textColor = .gray
         
@@ -58,7 +58,7 @@ final class ProfileHeaderView: UIView {
     private let setStatusButton: UIButton = {
         let button = UIButton(type: .system)
         
-        button.setTitle("Show status", for: .normal)
+        button.setTitle("Set status", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.backgroundColor = .systemBlue
         button.layer.cornerRadius = 4
@@ -113,9 +113,9 @@ final class ProfileHeaderView: UIView {
             statusLabel.trailingAnchor.constraint(equalTo: fullNameLabel.trailingAnchor),
             statusLabel.topAnchor.constraint(equalTo: fullNameLabel.bottomAnchor, constant: 14),
 
-            statusTextField.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
+            statusTextField.leadingAnchor.constraint(equalTo: fullNameLabel.leadingAnchor),
             statusTextField.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            statusTextField.topAnchor.constraint(equalTo: avatarImageView.bottomAnchor, constant: 16),
+            statusTextField.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 12),
             statusTextField.heightAnchor.constraint(equalToConstant: 40),
 
             setStatusButton.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
