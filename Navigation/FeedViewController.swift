@@ -1,4 +1,5 @@
 import UIKit
+import StorageService
 
 final class FeedViewController: UIViewController {
     private let post = Post(title: "Пост дня")

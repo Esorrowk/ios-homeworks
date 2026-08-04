@@ -6,8 +6,28 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		2E9AA0012F00000000000001 /* StorageService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2E9AA0022F00000000000001 /* StorageService.framework */; };
+		2E9AA00B2F00000000000001 /* StorageService.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2E9AA0022F00000000000001 /* StorageService.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		2E9AA0072F00000000000001 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				2E9AA00B2F00000000000001 /* StorageService.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		2E8EFD182F99260D00813459 /* Navigation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Navigation.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E9AA0022F00000000000001 /* StorageService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = StorageService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -29,10 +49,25 @@
 			path = Navigation;
 			sourceTree = "<group>";
 		};
+		2E9AA0032F00000000000001 /* StorageService */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = StorageService;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		2E8EFD152F99260D00813459 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2E9AA0012F00000000000001 /* StorageService.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2E9AA0042F00000000000001 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -46,6 +81,7 @@
 			isa = PBXGroup;
 			children = (
 				2E8EFD1A2F99260D00813459 /* Navigation */,
+				2E9AA0032F00000000000001 /* StorageService */,
 				2E8EFD192F99260D00813459 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				2E8EFD182F99260D00813459 /* Navigation.app */,
+				2E9AA0022F00000000000001 /* StorageService.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -67,11 +104,13 @@
 			buildPhases = (
 				2E8EFD142F99260D00813459 /* Sources */,
 				2E8EFD152F99260D00813459 /* Frameworks */,
+				2E9AA0072F00000000000001 /* Embed Frameworks */,
 				2E8EFD162F99260D00813459 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				2E9AA0092F00000000000001 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				2E8EFD1A2F99260D00813459 /* Navigation */,
@@ -82,6 +121,28 @@
 			productName = Navigation;
 			productReference = 2E8EFD182F99260D00813459 /* Navigation.app */;
 			productType = "com.apple.product-type.application";
+		};
+		2E9AA0082F00000000000001 /* StorageService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E9AA00A2F00000000000001 /* Build configuration list for PBXNativeTarget "StorageService" */;
+			buildPhases = (
+				2E9AA0052F00000000000001 /* Sources */,
+				2E9AA0042F00000000000001 /* Frameworks */,
+				2E9AA0062F00000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				2E9AA0032F00000000000001 /* StorageService */,
+			);
+			name = StorageService;
+			packageProductDependencies = (
+			);
+			productName = StorageService;
+			productReference = 2E9AA0022F00000000000001 /* StorageService.framework */;
+			productType = "com.apple.product-type.framework";
 		};
 /* End PBXNativeTarget section */
 
@@ -94,6 +155,9 @@
 				LastUpgradeCheck = 2610;
 				TargetAttributes = {
 					2E8EFD172F99260D00813459 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					2E9AA0082F00000000000001 = {
 						CreatedOnToolsVersion = 26.1.1;
 					};
 				};
@@ -113,12 +177,20 @@
 			projectRoot = "";
 			targets = (
 				2E8EFD172F99260D00813459 /* Navigation */,
+				2E9AA0082F00000000000001 /* StorageService */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		2E8EFD162F99260D00813459 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2E9AA0062F00000000000001 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -135,7 +207,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		2E9AA0052F00000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		2E9AA0092F00000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2E9AA0082F00000000000001 /* StorageService */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		2E8EFD2C2F99261000813459 /* Debug */ = {
@@ -321,6 +407,70 @@
 			};
 			name = Release;
 		};
+		2E9AA00C2F00000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = 8W8RT98KD2;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.esorrowk.StorageService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		2E9AA00D2F00000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DEVELOPMENT_TEAM = 8W8RT98KD2;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.esorrowk.StorageService;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -338,6 +488,15 @@
 			buildConfigurations = (
 				2E8EFD2C2F99261000813459 /* Debug */,
 				2E8EFD2D2F99261000813459 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2E9AA00A2F00000000000001 /* Build configuration list for PBXNativeTarget "StorageService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2E9AA00C2F00000000000001 /* Debug */,
+				2E9AA00D2F00000000000001 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

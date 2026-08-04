@@ -20,7 +20,11 @@ final class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Профиль"
+        #if DEBUG
         view.backgroundColor = .lightGray
+        #else
+        view.backgroundColor = .systemBlue
+        #endif
         profileHeaderView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(profileHeaderView)
         view.addSubview(actionButton)
