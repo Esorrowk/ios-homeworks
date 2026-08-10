@@ -16,7 +16,7 @@ final class PostViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = post.title
+        title = post.author
         view.backgroundColor = .systemTeal
         setupNavigationBar()
     }

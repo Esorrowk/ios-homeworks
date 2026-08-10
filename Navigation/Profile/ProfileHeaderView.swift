@@ -1,12 +1,11 @@
 import UIKit
+import SnapKit
 
 final class ProfileHeaderView: UIView {
     private var statusText = ""
 
     private let avatarImageView: UIImageView = {
-        
         let imageView = UIImageView()
-        
         imageView.image = UIImage(named: "profile")
         imageView.tintColor = .systemGray3
         imageView.backgroundColor = .white
@@ -15,33 +14,27 @@ final class ProfileHeaderView: UIView {
         imageView.layer.borderWidth = 3
         imageView.layer.borderColor = UIColor.white.cgColor
         imageView.contentMode = .scaleAspectFill
-        
         return imageView
     }()
 
     private let fullNameLabel: UILabel = {
         let label = UILabel()
-        
         label.text = "Hipster Cat"
         label.font = .systemFont(ofSize: 18, weight: .bold)
         label.textColor = .black
-        
         return label
     }()
 
     private let statusLabel: UILabel = {
-        
         let label = UILabel()
         label.text = "Listening to music"
         label.font = .systemFont(ofSize: 14, weight: .regular)
         label.textColor = .gray
-        
         return label
     }()
 
     private let statusTextField: UITextField = {
         let textField = UITextField()
-        
         textField.placeholder = "Set your status"
         textField.font = .systemFont(ofSize: 15, weight: .regular)
         textField.textColor = .black
@@ -51,13 +44,11 @@ final class ProfileHeaderView: UIView {
         textField.layer.borderColor = UIColor.black.cgColor
         textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 12, height: 0))
         textField.leftViewMode = .always
-        
         return textField
     }()
 
     private let setStatusButton: UIButton = {
         let button = UIButton(type: .system)
-        
         button.setTitle("Set status", for: .normal)
         button.setTitleColor(.white, for: .normal)
         button.backgroundColor = .systemBlue
@@ -66,7 +57,6 @@ final class ProfileHeaderView: UIView {
         button.layer.shadowOffset = CGSize(width: 4, height: 4)
         button.layer.shadowRadius = 4
         button.layer.shadowOpacity = 0.7
-        
         return button
     }()
 
@@ -88,41 +78,43 @@ final class ProfileHeaderView: UIView {
         addSubview(statusTextField)
         addSubview(setStatusButton)
 
-        avatarImageView.translatesAutoresizingMaskIntoConstraints = false
-        fullNameLabel.translatesAutoresizingMaskIntoConstraints = false
-        statusLabel.translatesAutoresizingMaskIntoConstraints = false
-        statusTextField.translatesAutoresizingMaskIntoConstraints = false
-        setStatusButton.translatesAutoresizingMaskIntoConstraints = false
-
         statusTextField.addTarget(self, action: #selector(statusTextChanged(_:)), for: .editingChanged)
         setStatusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
     }
 
     private func setupConstraints() {
-        NSLayoutConstraint.activate([
-            avatarImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            avatarImageView.topAnchor.constraint(equalTo: topAnchor, constant: 16),
-            avatarImageView.widthAnchor.constraint(equalToConstant: 100),
-            avatarImageView.heightAnchor.constraint(equalToConstant: 100),
+        avatarImageView.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(16)
+            make.leading.equalToSuperview().offset(16)
+            make.width.equalTo(100)
+            make.height.equalTo(100)
+        }
 
-            fullNameLabel.leadingAnchor.constraint(equalTo: avatarImageView.trailingAnchor, constant: 16),
-            fullNameLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            fullNameLabel.topAnchor.constraint(equalTo: avatarImageView.topAnchor, constant: 11),
+        fullNameLabel.snp.makeConstraints { make in
+            make.top.equalTo(avatarImageView.snp.top).offset(11)
+            make.leading.equalTo(avatarImageView.snp.trailing).offset(16)
+            make.trailing.equalToSuperview().offset(-16)
+        }
 
-            statusLabel.leadingAnchor.constraint(equalTo: fullNameLabel.leadingAnchor),
-            statusLabel.trailingAnchor.constraint(equalTo: fullNameLabel.trailingAnchor),
-            statusLabel.topAnchor.constraint(equalTo: fullNameLabel.bottomAnchor, constant: 14),
+        statusLabel.snp.makeConstraints { make in
+            make.top.equalTo(fullNameLabel.snp.bottom).offset(14)
+            make.leading.equalTo(fullNameLabel.snp.leading)
+            make.trailing.equalTo(fullNameLabel.snp.trailing)
+        }
 
-            statusTextField.leadingAnchor.constraint(equalTo: fullNameLabel.leadingAnchor),
-            statusTextField.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            statusTextField.topAnchor.constraint(equalTo: statusLabel.bottomAnchor, constant: 12),
-            statusTextField.heightAnchor.constraint(equalToConstant: 40),
+        statusTextField.snp.makeConstraints { make in
+            make.top.equalTo(statusLabel.snp.bottom).offset(12)
+            make.leading.equalTo(fullNameLabel.snp.leading)
+            make.trailing.equalToSuperview().offset(-16)
+            make.height.equalTo(40)
+        }
 
-            setStatusButton.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            setStatusButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            setStatusButton.topAnchor.constraint(equalTo: statusTextField.bottomAnchor, constant: 16),
-            setStatusButton.heightAnchor.constraint(equalToConstant: 50)
-        ])
+        setStatusButton.snp.makeConstraints { make in
+            make.top.equalTo(statusTextField.snp.bottom).offset(16)
+            make.leading.equalToSuperview().offset(16)
+            make.trailing.equalToSuperview().offset(-16)
+            make.height.equalTo(50)
+        }
     }
 
     @objc
