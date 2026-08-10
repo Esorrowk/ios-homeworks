@@ -1,8 +1,15 @@
 import UIKit
 import SnapKit
+import StorageService
 
 final class ProfileHeaderView: UIView {
     private var statusText = ""
+
+    func configure(with user: User) {
+        avatarImageView.image = user.avatar
+        fullNameLabel.text = user.fullName
+        statusLabel.text = user.status
+    }
 
     private let avatarImageView: UIImageView = {
         let imageView = UIImageView()

@@ -1,7 +1,19 @@
 import UIKit
+import StorageService
 
 final class ProfileViewController: UIViewController {
+    private let user: User
     private let profileHeaderView = ProfileHeaderView()
+
+    init(user: User) {
+        self.user = user
+        super.init(nibName: nil, bundle: nil)
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
 
     private lazy var actionButton: UIButton = {
         let button = UIButton(type: .system)
@@ -19,12 +31,13 @@ final class ProfileViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Профиль"
+        title = user.fullName
         #if DEBUG
         view.backgroundColor = .lightGray
         #else
         view.backgroundColor = .systemBlue
         #endif
+        profileHeaderView.configure(with: user)
         profileHeaderView.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(profileHeaderView)
         view.addSubview(actionButton)

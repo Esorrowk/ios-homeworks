@@ -1,4 +1,5 @@
 import UIKit
+import StorageService
 
 final class LogInViewController: UIViewController {
     private let keyboardObserverCenter = NotificationCenter.default
@@ -238,10 +239,50 @@ final class LogInViewController: UIViewController {
         scrollView.verticalScrollIndicatorInsets = .zero
     }
 
+    private func userService() -> any UserService {
+        #if DEBUG
+        return TestUserService(user: testUser)
+        #else
+        return CurrentUserService(user: currentUser)
+        #endif
+    }
+
+    private var currentUser: User {
+        User(
+            login: "user",
+            fullName: "Hipster Cat",
+            avatar: UIImage(named: "profile") ?? UIImage(),
+            status: "Listening to music"
+        )
+    }
+
+    private var testUser: User {
+        User(
+            login: "test",
+            fullName: "Test User",
+            avatar: UIImage(named: "profile") ?? UIImage(),
+            status: "Ready to work"
+        )
+    }
+
     @objc
     private func logInButtonPressed() {
-        let profileViewController = ProfileViewController()
+        let login = loginTextField.text ?? ""
+        let service = userService()
+
+        guard let user = service.getUser(login: login) else {
+            showLoginError()
+            return
+        }
+
+        let profileViewController = ProfileViewController(user: user)
         navigationController?.pushViewController(profileViewController, animated: true)
+    }
+
+    private func showLoginError() {
+        let alertController = UIAlertController(title: "Ошибка", message: "Неверный логин", preferredStyle: .alert)
+        alertController.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alertController, animated: true)
     }
 
     @objc
