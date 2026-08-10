@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import StorageService
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
@@ -23,7 +24,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             tag: 0
         )
 
+        let loginFactory: any LoginFactory = MyLoginFactory()
+
         let profileViewController = LogInViewController()
+        profileViewController.loginDelegate = loginFactory.makeLoginInspector()
         let profileNavigationController = UINavigationController(rootViewController: profileViewController)
         profileNavigationController.tabBarItem = UITabBarItem(
             title: "Профиль",

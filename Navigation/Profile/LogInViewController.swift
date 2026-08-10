@@ -2,6 +2,8 @@ import UIKit
 import StorageService
 
 final class LogInViewController: UIViewController {
+    var loginDelegate: LoginViewControllerDelegate?
+
     private let keyboardObserverCenter = NotificationCenter.default
 
     private let scrollView: UIScrollView = {
@@ -258,7 +260,7 @@ final class LogInViewController: UIViewController {
 
     private var testUser: User {
         User(
-            login: "test",
+            login: "user",
             fullName: "Test User",
             avatar: UIImage(named: "profile") ?? UIImage(),
             status: "Ready to work"
@@ -268,6 +270,13 @@ final class LogInViewController: UIViewController {
     @objc
     private func logInButtonPressed() {
         let login = loginTextField.text ?? ""
+        let password = passwordTextField.text ?? ""
+
+        guard loginDelegate?.check(login: login, password: password) == true else {
+            showLoginError()
+            return
+        }
+
         let service = userService()
 
         guard let user = service.getUser(login: login) else {
