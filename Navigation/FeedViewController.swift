@@ -2,6 +2,8 @@ import UIKit
 import StorageService
 
 final class FeedViewController: UIViewController {
+    var onPostSelected: ((Post) -> Void)?
+
     private let postIdent = "post"
     private let feedViewModel = FeedViewModel()
 
@@ -112,7 +114,6 @@ extension FeedViewController: UITableViewDataSource {
 extension FeedViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        let postViewController = PostViewController(post: feedViewModel.posts[indexPath.row])
-        navigationController?.pushViewController(postViewController, animated: true)
+        onPostSelected?(feedViewModel.posts[indexPath.row])
     }
 }

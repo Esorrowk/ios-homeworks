@@ -2,6 +2,8 @@ import UIKit
 import StorageService
 
 final class ProfileViewController: UIViewController {
+    var onPhotos: (() -> Void)?
+
     private let user: User
     private let profileHeaderView = ProfileHeaderView()
 
@@ -33,7 +35,7 @@ final class ProfileViewController: UIViewController {
 
     @objc
     private func photosButtonPressed() {
-        navigationController?.pushViewController(PhotosViewController(), animated: true)
+        onPhotos?()
     }
 
     override func viewDidLoad() {

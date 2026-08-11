@@ -3,6 +3,7 @@ import StorageService
 
 final class LogInViewController: UIViewController {
     var loginDelegate: LoginViewControllerDelegate?
+    var onLoginSuccess: ((User) -> Void)?
 
     private let keyboardObserverCenter = NotificationCenter.default
 
@@ -284,8 +285,7 @@ final class LogInViewController: UIViewController {
             return
         }
 
-        let profileViewController = ProfileViewController(user: user)
-        navigationController?.pushViewController(profileViewController, animated: true)
+        onLoginSuccess?(user)
     }
 
     private func showLoginError() {

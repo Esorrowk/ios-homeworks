@@ -11,37 +11,16 @@ import StorageService
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
+    private var applicationCoordinator: Coordinator?
 
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
 
-        let feedViewController = FeedViewController()
-        let feedNavigationController = UINavigationController(rootViewController: feedViewController)
-        feedNavigationController.tabBarItem = UITabBarItem(
-            title: "Лента",
-            image: UIImage(systemName: "list.bullet.rectangle"),
-            tag: 0
-        )
-
-        let loginFactory: any LoginFactory = MyLoginFactory()
-
-        let profileViewController = LogInViewController()
-        profileViewController.loginDelegate = loginFactory.makeLoginInspector()
-        let profileNavigationController = UINavigationController(rootViewController: profileViewController)
-        profileNavigationController.tabBarItem = UITabBarItem(
-            title: "Профиль",
-            image: UIImage(systemName: "person.crop.circle"),
-            tag: 1
-        )
-
-        let tabBarController = UITabBarController()
-        tabBarController.viewControllers = [feedNavigationController, profileNavigationController]
-        tabBarController.selectedIndex = 0
-
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = tabBarController
-        window.makeKeyAndVisible()
+        let applicationCoordinator = ApplicationCoordinator(window: window)
+        applicationCoordinator.start()
+        self.applicationCoordinator = applicationCoordinator
         self.window = window
     }
 
