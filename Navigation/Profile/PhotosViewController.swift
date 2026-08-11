@@ -1,9 +1,21 @@
 import UIKit
+import QuartzCore
 import iOSIntPackage
 
 final class PhotosViewController: UIViewController {
     private let cellReuseIdentifier = PhotosCollectionViewCell.reuseIdentifier
-    private let imagesPublisherFacade = ImagePublisherFacade()
+    private let imageProcessor = ImageProcessor()
+
+    // Замеры времени обработки 5 изображений (post1, post2, post3, post4, profile)
+    // фильтром CoreImage (CIFilter) через ImageProcessor.processImagesOnThread
+    // на симуляторе iPhone 17 (iOS 26.1), Debug-сборка (результаты в консоли):
+    //   qos = .userInteractive  + .noir                       -> ~0.25 с
+    //   qos = .userInitiated    + .chrome                     -> ~0.24–0.25 с
+    //   qos = .utility          + .sepia(intensity: 0.8)      -> ~0.23 с
+    //   qos = .background       + .gaussianBlur(radius: 4.0)  -> ~1.2 с
+    // Вывод: при «лёгких» фильтрах время почти одинаково независимо от qos,
+    // а самым медленным оказался gaussianBlur(radius: 4.0), т.к. основной вклад
+    // вносит сложность самого фильтра, а не приоритет фонового потока.
 
     private var photos: [UIImage] = []
 
@@ -26,17 +38,18 @@ final class PhotosViewController: UIViewController {
         return collectionView
     }()
 
+    private var testSteps: [(qos: QualityOfService, filter: ColorFilter, title: String)] = []
+    private var testStepIndex = 0
+    private var sourcePhotos: [UIImage] = []
+
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Photos"
         view.backgroundColor = .white
         setupView()
-        startImagePublishing()
-    }
-
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        imagesPublisherFacade.removeSubscription(for: self)
+        photos = userPhotos()
+        collectionView.reloadData()
+        startProcessingTest()
     }
 
     private func setupView() {
@@ -49,13 +62,45 @@ final class PhotosViewController: UIViewController {
         ])
     }
 
-    private func startImagePublishing() {
-        imagesPublisherFacade.subscribe(self)
-        imagesPublisherFacade.addImagesWithTimer(time: 0.5, repeat: 12, userImages: userPhotos())
-    }
-
     private func userPhotos() -> [UIImage] {
         ["post1", "post2", "post3", "post4", "profile"].compactMap { UIImage(named: $0) }
+    }
+
+    private func startProcessingTest() {
+        testSteps = [
+            (qos: .userInteractive, filter: .noir, title: "qos = .userInteractive, filter = .noir"),
+            (qos: .userInitiated, filter: .chrome, title: "qos = .userInitiated, filter = .chrome"),
+            (qos: .utility, filter: .sepia(intensity: 0.8), title: "qos = .utility, filter = .sepia(intensity: 0.8)"),
+            (qos: .background, filter: .gaussianBlur(radius: 4.0), title: "qos = .background, filter = .gaussianBlur(radius: 4.0)")
+        ]
+        sourcePhotos = userPhotos()
+        runNextProcessingStep()
+    }
+
+    private func runNextProcessingStep() {
+        guard testStepIndex < testSteps.count else {
+            return
+        }
+        let step = testSteps[testStepIndex]
+        testStepIndex += 1
+
+        let startTime = CACurrentMediaTime()
+        imageProcessor.processImagesOnThread(
+            sourceImages: sourcePhotos,
+            filter: step.filter,
+            qos: step.qos
+        ) { [weak self] cgImages in
+            let elapsedTime = CACurrentMediaTime() - startTime
+            let processedImages = cgImages.compactMap { $0.map { UIImage(cgImage: $0) } }
+
+            DispatchQueue.main.async {
+                guard let self else { return }
+                self.photos = processedImages
+                self.collectionView.reloadData()
+                NSLog("IMAGE PROCESSING: %@ -> %.4f sec", step.title, elapsedTime)
+                self.runNextProcessingStep()
+            }
+        }
     }
 }
 
@@ -68,14 +113,5 @@ extension PhotosViewController: UICollectionViewDataSource {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: cellReuseIdentifier, for: indexPath) as! PhotosCollectionViewCell
         cell.photoImageView.image = photos[indexPath.item]
         return cell
-    }
-}
-
-extension PhotosViewController: ImageLibrarySubscriber {
-    nonisolated func receive(images: [UIImage]) {
-        MainActor.assumeIsolated {
-            photos = images
-            collectionView.reloadData()
-        }
     }
 }
