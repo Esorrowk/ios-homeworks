@@ -1,14 +1,13 @@
 import UIKit
 
 final class InfoViewController: UIViewController {
-    private lazy var showAlertButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Показать предупреждение", for: .normal)
-        button.titleLabel?.font = .systemFont(ofSize: 17, weight: .medium)
-        button.addTarget(self, action: #selector(showAlert), for: .touchUpInside)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    private lazy var showAlertButton = CustomButton(
+        title: "Показать предупреждение",
+        titleColor: .systemBlue,
+        titleFont: .systemFont(ofSize: 17, weight: .medium)
+    ) { [weak self] in
+        self?.showAlert()
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()

@@ -80,17 +80,15 @@ final class LogInViewController: UIViewController {
         return view
     }()
 
-    private lazy var logInButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Log In", for: .normal)
-        button.setTitleColor(.white, for: .normal)
-        button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
-        button.layer.cornerRadius = 10
-        button.clipsToBounds = true
-        button.addTarget(self, action: #selector(logInButtonPressed), for: .touchUpInside)
-        return button
-    }()
+    private lazy var logInButton = CustomButton(
+        title: "Log In",
+        titleColor: .white,
+        cornerRadius: 10,
+        titleFont: .systemFont(ofSize: 16, weight: .medium),
+        clipsToBounds: true
+    ) { [weak self] in
+        self?.logInButtonPressed()
+    }
 
     private var currentFirstResponder: UITextField? {
         if loginTextField.isFirstResponder {

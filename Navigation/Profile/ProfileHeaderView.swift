@@ -54,18 +54,15 @@ final class ProfileHeaderView: UIView {
         return textField
     }()
 
-    private let setStatusButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Set status", for: .normal)
-        button.setTitleColor(.white, for: .normal)
-        button.backgroundColor = .systemBlue
-        button.layer.cornerRadius = 4
-        button.layer.shadowColor = UIColor.black.cgColor
-        button.layer.shadowOffset = CGSize(width: 4, height: 4)
-        button.layer.shadowRadius = 4
-        button.layer.shadowOpacity = 0.7
-        return button
-    }()
+    private lazy var setStatusButton = CustomButton(
+        title: "Set status",
+        titleColor: .white,
+        backgroundColor: .systemBlue,
+        cornerRadius: 4,
+        titleFont: .systemFont(ofSize: 17, weight: .regular)
+    ) { [weak self] in
+        self?.buttonPressed()
+    }
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -86,7 +83,10 @@ final class ProfileHeaderView: UIView {
         addSubview(setStatusButton)
 
         statusTextField.addTarget(self, action: #selector(statusTextChanged(_:)), for: .editingChanged)
-        setStatusButton.addTarget(self, action: #selector(buttonPressed), for: .touchUpInside)
+        setStatusButton.layer.shadowColor = UIColor.black.cgColor
+        setStatusButton.layer.shadowOffset = CGSize(width: 4, height: 4)
+        setStatusButton.layer.shadowRadius = 4
+        setStatusButton.layer.shadowOpacity = 0.7
     }
 
     private func setupConstraints() {

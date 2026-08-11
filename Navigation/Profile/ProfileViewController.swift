@@ -15,34 +15,21 @@ final class ProfileViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    private lazy var actionButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Push", for: .normal)
-        button.setTitleColor(.white, for: .normal)
-        button.backgroundColor = .systemBlue
-        button.layer.cornerRadius = 4
-        button.layer.shadowColor = UIColor.black.cgColor
-        button.layer.shadowOffset = CGSize(width: 4, height: 4)
-        button.layer.shadowRadius = 4
-        button.layer.shadowOpacity = 0.7
-        button.translatesAutoresizingMaskIntoConstraints = false
-        return button
-    }()
+    private lazy var actionButton = CustomButton(
+        title: "Push",
+        titleColor: .white,
+        backgroundColor: .systemBlue,
+        cornerRadius: 4
+    ) { }
 
-    private lazy var photosButton: UIButton = {
-        let button = UIButton(type: .system)
-        button.setTitle("Photos", for: .normal)
-        button.setTitleColor(.white, for: .normal)
-        button.backgroundColor = .systemBlue
-        button.layer.cornerRadius = 4
-        button.layer.shadowColor = UIColor.black.cgColor
-        button.layer.shadowOffset = CGSize(width: 4, height: 4)
-        button.layer.shadowRadius = 4
-        button.layer.shadowOpacity = 0.7
-        button.translatesAutoresizingMaskIntoConstraints = false
-        button.addTarget(self, action: #selector(photosButtonPressed), for: .touchUpInside)
-        return button
-    }()
+    private lazy var photosButton = CustomButton(
+        title: "Photos",
+        titleColor: .white,
+        backgroundColor: .systemBlue,
+        cornerRadius: 4
+    ) { [weak self] in
+        self?.photosButtonPressed()
+    }
 
     @objc
     private func photosButtonPressed() {
@@ -62,7 +49,17 @@ final class ProfileViewController: UIViewController {
         view.addSubview(profileHeaderView)
         view.addSubview(photosButton)
         view.addSubview(actionButton)
+        applyShadow(to: [actionButton, photosButton])
         setupConstraints()
+    }
+
+    private func applyShadow(to buttons: [UIView]) {
+        buttons.forEach { button in
+            button.layer.shadowColor = UIColor.black.cgColor
+            button.layer.shadowOffset = CGSize(width: 4, height: 4)
+            button.layer.shadowRadius = 4
+            button.layer.shadowOpacity = 0.7
+        }
     }
 
     private func setupConstraints() {
