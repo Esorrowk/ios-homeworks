@@ -1,4 +1,5 @@
 import UIKit
+import QuartzCore
 import StorageService
 
 final class LogInViewController: UIViewController {
@@ -91,6 +92,27 @@ final class LogInViewController: UIViewController {
         self?.logInButtonPressed()
     }
 
+    private lazy var bruteForceButton = CustomButton(
+        title: "Подобрать пароль",
+        titleColor: .white,
+        backgroundColor: .systemGray,
+        cornerRadius: 10,
+        titleFont: .systemFont(ofSize: 16, weight: .medium),
+        clipsToBounds: true
+    ) { [weak self] in
+        self?.guessPassword()
+    }
+
+    private lazy var activityIndicator: UIActivityIndicatorView = {
+        let indicator = UIActivityIndicatorView(style: .medium)
+        indicator.translatesAutoresizingMaskIntoConstraints = false
+        indicator.hidesWhenStopped = true
+        return indicator
+    }()
+
+    private let bruteForce = BruteForce()
+    private let passwordSymbols = BruteForce.symbols
+
     private var currentFirstResponder: UITextField? {
         if loginTextField.isFirstResponder {
             return loginTextField
@@ -128,10 +150,12 @@ final class LogInViewController: UIViewController {
         contentView.addSubview(logoImageView)
         contentView.addSubview(credentialsContainerView)
         contentView.addSubview(logInButton)
+        contentView.addSubview(bruteForceButton)
 
         credentialsContainerView.addSubview(loginTextField)
         credentialsContainerView.addSubview(separatorView)
         credentialsContainerView.addSubview(passwordTextField)
+        credentialsContainerView.addSubview(activityIndicator)
 
         let tapGesture = UITapGestureRecognizer(target: self, action: #selector(dismissKeyboard))
         tapGesture.cancelsTouchesInView = false
@@ -181,13 +205,20 @@ final class LogInViewController: UIViewController {
             passwordTextField.leadingAnchor.constraint(equalTo: credentialsContainerView.leadingAnchor),
             passwordTextField.trailingAnchor.constraint(equalTo: credentialsContainerView.trailingAnchor),
             passwordTextField.heightAnchor.constraint(equalToConstant: 50),
-            
+
+            activityIndicator.centerYAnchor.constraint(equalTo: passwordTextField.centerYAnchor),
+            activityIndicator.trailingAnchor.constraint(equalTo: credentialsContainerView.trailingAnchor, constant: -8),
 
             logInButton.topAnchor.constraint(equalTo: credentialsContainerView.bottomAnchor, constant: 16),
             logInButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             logInButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             logInButton.heightAnchor.constraint(equalToConstant: 50),
-            logInButton.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -16)
+
+            bruteForceButton.topAnchor.constraint(equalTo: logInButton.bottomAnchor, constant: 8),
+            bruteForceButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            bruteForceButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            bruteForceButton.heightAnchor.constraint(equalToConstant: 44),
+            bruteForceButton.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -16)
         ])
     }
 
@@ -286,6 +317,34 @@ final class LogInViewController: UIViewController {
         }
 
         onLoginSuccess?(user)
+    }
+
+    private func generateRandomPassword(length: Int = Int.random(in: 3...4)) -> String {
+        String((0..<length).compactMap { _ in passwordSymbols.randomElement() })
+    }
+
+    private func guessPassword() {
+        guard !activityIndicator.isAnimating else {
+            return
+        }
+
+        let startTime = CACurrentMediaTime()
+        let password = generateRandomPassword()
+
+        activityIndicator.startAnimating()
+
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            guard let self else { return }
+            let foundPassword = self.bruteForce.bruteForce(passwordToUnlock: password)
+            let elapsedTime = CACurrentMediaTime() - startTime
+
+            DispatchQueue.main.async {
+                self.passwordTextField.text = foundPassword
+                self.passwordTextField.isSecureTextEntry = false
+                self.activityIndicator.stopAnimating()
+                NSLog("BRUTE FORCE: секрет %@ -> найден %@ за %.2f с", password, foundPassword, elapsedTime)
+            }
+        }
     }
 
     private func showLoginError() {
