@@ -10,7 +10,7 @@
 		2E62E4B0302A6E7F00C4B834 /* iOSIntPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 9D9F96CEEB51E7156D475731 /* iOSIntPackage */; };
 		2E9AA0012F00000000000001 /* StorageService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2E9AA0022F00000000000001 /* StorageService.framework */; };
 		2E9AA00B2F00000000000001 /* StorageService.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2E9AA0022F00000000000001 /* StorageService.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		39962A3E948C601688446D30 /* Pods_Navigation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4F2997982BC1CFD18E6ADE0C /* Pods_Navigation.framework */; };
+		AE0C8A2C9F193B52AC000001 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = B3A1000000000000CB4A5E0A /* SnapKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,11 +38,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		08924900C744AA9644C1A4C9 /* Pods-Navigation.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Navigation.debug.xcconfig"; path = "Target Support Files/Pods-Navigation/Pods-Navigation.debug.xcconfig"; sourceTree = "<group>"; };
-		0D92004723396CCB2636FEA4 /* Pods-Navigation.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Navigation.release.xcconfig"; path = "Target Support Files/Pods-Navigation/Pods-Navigation.release.xcconfig"; sourceTree = "<group>"; };
 		2E8EFD182F99260D00813459 /* Navigation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Navigation.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2E9AA0022F00000000000001 /* StorageService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = StorageService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		4F2997982BC1CFD18E6ADE0C /* Pods_Navigation.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Navigation.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -78,7 +75,7 @@
 			files = (
 				2E62E4B0302A6E7F00C4B834 /* iOSIntPackage in Frameworks */,
 				2E9AA0012F00000000000001 /* StorageService.framework in Frameworks */,
-				39962A3E948C601688446D30 /* Pods_Navigation.framework in Frameworks */,
+				AE0C8A2C9F193B52AC000001 /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,7 +95,6 @@
 				2E8EFD1A2F99260D00813459 /* Navigation */,
 				2E9AA0032F00000000000001 /* StorageService */,
 				2E8EFD192F99260D00813459 /* Products */,
-				C57EFF37E203E5EA43348E46 /* Pods */,
 				45CF96322FB020A53ECCAC03 /* Frameworks */,
 			);
 			sourceTree = "<group>";
@@ -115,18 +111,8 @@
 		45CF96322FB020A53ECCAC03 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				4F2997982BC1CFD18E6ADE0C /* Pods_Navigation.framework */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		C57EFF37E203E5EA43348E46 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				08924900C744AA9644C1A4C9 /* Pods-Navigation.debug.xcconfig */,
-				0D92004723396CCB2636FEA4 /* Pods-Navigation.release.xcconfig */,
-			);
-			path = Pods;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -136,12 +122,10 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2E8EFD2B2F99261000813459 /* Build configuration list for PBXNativeTarget "Navigation" */;
 			buildPhases = (
-				D9E0745F7BFAE0239819610D /* [CP] Check Pods Manifest.lock */,
 				2E8EFD142F99260D00813459 /* Sources */,
 				2E8EFD152F99260D00813459 /* Frameworks */,
 				2E9AA0072F00000000000001 /* Embed Frameworks */,
 				2E8EFD162F99260D00813459 /* Resources */,
-				2406D4FEF21461684FEB592C /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -154,6 +138,7 @@
 			name = Navigation;
 			packageProductDependencies = (
 				9D9F96CEEB51E7156D475731 /* iOSIntPackage */,
+				B3A1000000000000CB4A5E0A /* SnapKit */,
 			);
 			productName = Navigation;
 			productReference = 2E8EFD182F99260D00813459 /* Navigation.app */;
@@ -208,6 +193,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				9A04EDF0407DF8E1A54EA5BB /* XCRemoteSwiftPackageReference "iOSIntPackage" */,
+				A1B2C3D4E5F60718293A4B5C /* XCRemoteSwiftPackageReference "SnapKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 2E8EFD192F99260D00813459 /* Products */;
@@ -238,49 +224,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		2406D4FEF21461684FEB592C /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Navigation/Pods-Navigation-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			inputPaths = (
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Navigation/Pods-Navigation-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Navigation/Pods-Navigation-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		D9E0745F7BFAE0239819610D /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-Navigation-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -311,7 +254,6 @@
 /* Begin XCBuildConfiguration section */
 		2E8EFD2C2F99261000813459 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 08924900C744AA9644C1A4C9 /* Pods-Navigation.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -343,7 +285,6 @@
 		};
 		2E8EFD2D2F99261000813459 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 0D92004723396CCB2636FEA4 /* Pods-Navigation.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -591,12 +532,20 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		A1B2C3D4E5F60718293A4B5C /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
 		9A04EDF0407DF8E1A54EA5BB /* XCRemoteSwiftPackageReference "iOSIntPackage" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/TrueMax/iOSIntPackage.git";
 			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 3.2.3;
+				branch = imagepublisher;
+				kind = branch;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -606,6 +555,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 9A04EDF0407DF8E1A54EA5BB /* XCRemoteSwiftPackageReference "iOSIntPackage" */;
 			productName = iOSIntPackage;
+		};
+		B3A1000000000000CB4A5E0A /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1B2C3D4E5F60718293A4B5C /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

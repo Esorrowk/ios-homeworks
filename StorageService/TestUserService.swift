@@ -1,11 +1,7 @@
 public class TestUserService: UserService {
-    private let user: User
+    public var user: User
 
     public init(user: User) {
         self.user = user
-    }
-
-    public func getUser(login: String) -> User? {
-        login == user.login ? user : nil
     }
 }

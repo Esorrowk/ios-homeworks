@@ -50,6 +50,7 @@ final class LogInViewController: UIViewController {
         textField.clearButtonMode = .whileEditing
         textField.keyboardType = .emailAddress
         textField.returnKeyType = .next
+        textField.text = "user"
         textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 0))
         textField.leftViewMode = .always
         return textField
@@ -66,6 +67,7 @@ final class LogInViewController: UIViewController {
         textField.autocorrectionType = .no
         textField.isSecureTextEntry = true
         textField.returnKeyType = .done
+        textField.text = "password"
         textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 16, height: 0))
         textField.leftViewMode = .always
         return textField

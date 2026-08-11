@@ -1,13 +1,22 @@
 {
-  "originHash" : "1f0db372638ac38c8763e5f8801f0478a3bd17e737830bab4cc21bd925bcae31",
+  "originHash" : "7af3cb32880f0ac49770d8a8a726686a8a50fcdd4b6825b3168718dd757d90cc",
   "pins" : [
     {
       "identity" : "iosintpackage",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/TrueMax/iOSIntPackage.git",
       "state" : {
-        "revision" : "e1cc0e1b76d7cb8f770d903d85ae9ed91ae026bd",
-        "version" : "3.2.3"
+        "branch" : "imagepublisher",
+        "revision" : "e1cc0e1b76d7cb8f770d903d85ae9ed91ae026bd"
+      }
+    },
+    {
+      "identity" : "snapkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SnapKit/SnapKit.git",
+      "state" : {
+        "revision" : "2842e6e84e82eb9a8dac0100ca90d9444b0307f4",
+        "version" : "5.7.1"
       }
     }
   ],
