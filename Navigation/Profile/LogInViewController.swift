@@ -91,6 +91,25 @@ final class LogInViewController: UIViewController {
         self?.logInButtonPressed()
     }
 
+    // Задача 1. Полезный вариант использования таймера:
+    // таймер замеряет время нахождения пользователя на экране авторизации и обновляет
+    // подпись снизу (секундомер сессии). Это позволяет сообщать пользователю, сколько
+    // времени он проводит на экране входа, а в будущем — напоминать сделать паузу
+    // и отдохнуть глазам или ограничивать длительность неактивной сессии.
+
+    private let sessionTimeLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.textAlignment = .center
+        label.font = .systemFont(ofSize: 14, weight: .regular)
+        label.textColor = .systemGray
+        label.text = "Время на экране: 0 с"
+        return label
+    }()
+
+    private var sessionTimer: Timer?
+    private var sessionSeconds = 0
+
     private var currentFirstResponder: UITextField? {
         if loginTextField.isFirstResponder {
             return loginTextField
@@ -113,11 +132,13 @@ final class LogInViewController: UIViewController {
         super.viewWillAppear(animated)
         navigationController?.navigationBar.isHidden = true
         registerForKeyboardNotifications()
+        startSessionTimer()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         navigationController?.navigationBar.isHidden = false
+        stopSessionTimer()
         unregisterFromKeyboardNotifications()
     }
 
@@ -128,6 +149,8 @@ final class LogInViewController: UIViewController {
         contentView.addSubview(logoImageView)
         contentView.addSubview(credentialsContainerView)
         contentView.addSubview(logInButton)
+        contentView.addSubview(sessionTimeLabel)
+        contentView.addSubview(sessionTimeLabel)
 
         credentialsContainerView.addSubview(loginTextField)
         credentialsContainerView.addSubview(separatorView)
@@ -187,7 +210,12 @@ final class LogInViewController: UIViewController {
             logInButton.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
             logInButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
             logInButton.heightAnchor.constraint(equalToConstant: 50),
-            logInButton.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -16)
+
+            sessionTimeLabel.topAnchor.constraint(equalTo: logInButton.bottomAnchor, constant: 16),
+            sessionTimeLabel.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
+            sessionTimeLabel.leadingAnchor.constraint(greaterThanOrEqualTo: contentView.leadingAnchor, constant: 16),
+            sessionTimeLabel.trailingAnchor.constraint(lessThanOrEqualTo: contentView.trailingAnchor, constant: -16),
+            sessionTimeLabel.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -16)
         ])
     }
 
@@ -286,6 +314,32 @@ final class LogInViewController: UIViewController {
         }
 
         onLoginSuccess?(user)
+    }
+
+    private func startSessionTimer() {
+        sessionSeconds = 0
+        updateSessionTimeLabel()
+        sessionTimer?.invalidate()
+        // Таймер добавляется в главный RunLoop в режиме .common,
+        // чтобы он продолжал тикать даже во время взаимодействия с UI
+        // (касания, редактирование текста, скролл).
+        let timer = Timer(timeInterval: 1.0, repeats: true) { [weak self] _ in
+            self?.sessionSeconds += 1
+            self?.updateSessionTimeLabel()
+        }
+        RunLoop.main.add(timer, forMode: .common)
+        sessionTimer = timer
+    }
+
+    private func stopSessionTimer() {
+        // Задача 2: когда необходимость в таймере отпала (экран ушёл с экрана),
+        // обязательно останавливаем его через invalidate.
+        sessionTimer?.invalidate()
+        sessionTimer = nil
+    }
+
+    private func updateSessionTimeLabel() {
+        sessionTimeLabel.text = "Время на экране: \(sessionSeconds) с"
     }
 
     private func showLoginError() {
