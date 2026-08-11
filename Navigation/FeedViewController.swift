@@ -3,8 +3,7 @@ import StorageService
 
 final class FeedViewController: UIViewController {
     private let postIdent = "post"
-    private let posts = postExamples
-    private let feedModel = FeedModel(secretWord: "password")
+    private let feedViewModel = FeedViewModel()
 
     private lazy var guessTextField: UITextField = {
         let textField = UITextField()
@@ -56,16 +55,7 @@ final class FeedViewController: UIViewController {
         title = "Лента"
         view.backgroundColor = .systemBackground
         setupView()
-        NotificationCenter.default.addObserver(
-            self,
-            selector: #selector(feedDidCheckWord(_:)),
-            name: .feedDidCheckWord,
-            object: nil
-        )
-    }
-
-    deinit {
-        NotificationCenter.default.removeObserver(self)
+        bindViewModel()
     }
 
     private func setupView() {
@@ -88,34 +78,33 @@ final class FeedViewController: UIViewController {
         ])
     }
 
-    private func checkGuessPressed() {
-        guard
-            let word = guessTextField.text?.trimmingCharacters(in: .whitespacesAndNewlines),
-            !word.isEmpty
-        else {
-            return
+    private func bindViewModel() {
+        feedViewModel.onGuessResultChanged = { [weak self] in
+            self?.renderGuessResult()
         }
-        feedModel.check(word: word)
     }
 
-    @objc
-    private func feedDidCheckWord(_ notification: Notification) {
-        guard let isCorrect = notification.userInfo?[FeedModel.isCorrectKey] as? Bool else {
+    private func renderGuessResult() {
+        guard let result = feedViewModel.guessResult else {
             return
         }
-        resultLabel.text = isCorrect ? "Верно" : "Неверно"
-        resultLabel.textColor = isCorrect ? .systemGreen : .systemRed
+        resultLabel.text = result.text
+        resultLabel.textColor = result.color
+    }
+
+    private func checkGuessPressed() {
+        feedViewModel.checkGuess(guessTextField.text)
     }
 }
 
 extension FeedViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        posts.count
+        feedViewModel.posts.count
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: postIdent, for: indexPath) as! PostTableViewCell
-        cell.configPostArray(post: posts[indexPath.row])
+        cell.configPostArray(post: feedViewModel.posts[indexPath.row])
         return cell
     }
 }
@@ -123,7 +112,7 @@ extension FeedViewController: UITableViewDataSource {
 extension FeedViewController: UITableViewDelegate {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        let postViewController = PostViewController(post: posts[indexPath.row])
+        let postViewController = PostViewController(post: feedViewModel.posts[indexPath.row])
         navigationController?.pushViewController(postViewController, animated: true)
     }
 }
